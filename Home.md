@@ -29,6 +29,9 @@ You can use for example: `z80asm disassembly.asm`. Then you can verify that the 
 
 [http://bifi.msxnet.org/msxnet/tech/tms9918a.txt](http://bifi.msxnet.org/msxnet/tech/tms9918a.txt)
 
+## Curiosities
+The game's code never uses the IX and IY registers of the Z80 CPU. Thus, it seems that the programmer(s) were used to code for the 8080 CPU. These registers are available in the Z80, but not in the 8080. However, they do use the shadow registers, only present in Z80 CPUs.
+
 ## Bugs
 * The game only works in MSX-1 machine, since it sets the stack pointer to $FFFF (the subslot select register) thus causing trouble in MSX-2 machines.
 It happens with the instruction `ld sp,0ffffh` in 0x81B0, 0x81D0, and 0x84AB.
